@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { api, ApiError } from "../api";
-import { Team } from "../types";
+import { Team, teamColor } from "../types";
 
 export default function Teams() {
   const [teams, setTeams] = useState<Team[]>([]);
@@ -104,7 +104,13 @@ export default function Teams() {
                       {editingId === t.id ? (
                         <input value={editName} onChange={(e) => setEditName(e.target.value)} />
                       ) : (
-                        <strong>{t.name}</strong>
+                        <span className="team-name">
+                          <span
+                            className="team-dot"
+                            style={{ background: teamColor(t.id) }}
+                          />
+                          <strong>{t.name}</strong>
+                        </span>
                       )}
                     </td>
                     <td>{t.ticket_count}</td>

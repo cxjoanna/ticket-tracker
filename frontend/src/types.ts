@@ -26,6 +26,27 @@ export function typeLabel(type: TicketType): string {
   return type.charAt(0).toUpperCase() + type.slice(1);
 }
 
+// DataArt brand palette. Teams are assigned a stable color from it so each team
+// is visually distinguishable across the board and management screens.
+export const TEAM_COLORS = [
+  "#F0503C", // coral
+  "#284086", // navy
+  "#2BC6BF", // teal
+  "#FFB133", // amber
+  "#53CFF8", // sky
+  "#70529F", // purple
+  "#FFDE55", // yellow
+  "#000000", // black
+] as const;
+
+export function teamColor(key: string): string {
+  let h = 0;
+  for (let i = 0; i < key.length; i++) {
+    h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return TEAM_COLORS[h % TEAM_COLORS.length];
+}
+
 export interface Team {
   id: string;
   name: string;

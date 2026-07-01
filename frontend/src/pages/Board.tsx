@@ -17,6 +17,7 @@ import {
   TicketType,
   stateLabel,
   typeLabel,
+  teamColor,
 } from "../types";
 
 const TEAM_KEY = "tt_selected_team";
@@ -147,7 +148,12 @@ export default function Board() {
       <div className="board-toolbar">
         <div className="field">
           <label>Team</label>
-          <select value={teamId} onChange={(e) => setTeamId(e.target.value)}>
+          <select
+            value={teamId}
+            onChange={(e) => setTeamId(e.target.value)}
+            className="team-select"
+            style={{ borderLeft: `5px solid ${teamColor(teamId)}` }}
+          >
             {teams.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.name}
@@ -208,7 +214,7 @@ export default function Board() {
             <Droppable droppableId={state} key={state}>
               {(provided, snapshot) => (
                 <div
-                  className={`column ${snapshot.isDraggingOver ? "drag-over" : ""}`}
+                  className={`column column-${state} ${snapshot.isDraggingOver ? "drag-over" : ""}`}
                   ref={provided.innerRef}
                   {...provided.droppableProps}
                 >
