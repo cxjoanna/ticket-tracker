@@ -151,8 +151,6 @@ docker compose down -v       # also delete the database volume (fresh start)
 └── README.md
 ```
 
-*(Directories are created as the implementation progresses.)*
-
 ---
 
 ## 7. Testing
@@ -160,11 +158,19 @@ docker compose down -v       # also delete the database volume (fresh start)
 Automated tests cover at least one backend business flow and one API/frontend flow.
 
 ```bash
-# Backend tests
-docker compose run --rm backend pytest
+# Backend tests — run inside the app container.
+# Tests use an isolated "<db>_test" database (created automatically), so they
+# never touch your application data.
+docker compose run --rm app pytest
+```
 
-# Frontend tests
-docker compose run --rm frontend npm test
+The frontend has no long-running service (its assets are built into the `app`
+image), so its tests run in a throwaway Node container — no host Node required:
+
+```bash
+# Frontend tests (run from the repository root)
+docker run --rm -v "${PWD}/frontend:/app" -w /app node:20-alpine \
+  sh -c "npm install && npm test"
 ```
 
 ---

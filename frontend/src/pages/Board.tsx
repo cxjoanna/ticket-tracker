@@ -41,7 +41,9 @@ export default function Board() {
     api<Team[]>("/api/teams")
       .then((t) => {
         setTeams(t);
-        setTeamId((current) => current || t[0]?.id || "");
+        // Keep the restored team only if it still exists; otherwise fall back
+        // to the first team so a deleted/stale selection can't strand the board.
+        setTeamId((current) => (t.some((x) => x.id === current) ? current : t[0]?.id || ""));
       })
       .catch((e) => setError(e instanceof ApiError ? e.message : "Failed to load teams"));
   }, []);
