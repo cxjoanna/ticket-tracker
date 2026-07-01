@@ -1,0 +1,23 @@
+# Keep build context small and avoid leaking host artifacts/secrets into images.
+.git
+.gitignore
+.env
+*.local
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/.pytest_cache/
+**/.mypy_cache/
+
+# Node / frontend
+**/node_modules/
+frontend/dist/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+README.md
